@@ -193,8 +193,14 @@ router.post('/:id/like', auth, async (req, res) => {
 
       const io = req.app.get('io');
       if (io) {
-        io.to(`user:${targetId}`).emit('friend:matched', { userId: req.user._id, chatId });
-        io.to(`user:${req.user._id}`).emit('friend:matched', { userId: targetId, chatId });
+        io.to(`user:${targetId}`).emit('friend:matched', {
+          user: sanitizeUser(req.user),
+          chatId
+        });
+        io.to(`user:${req.user._id}`).emit('friend:matched', {
+          user: sanitizeUser(target),
+          chatId
+        });
       }
     } else {
       const io = req.app.get('io');

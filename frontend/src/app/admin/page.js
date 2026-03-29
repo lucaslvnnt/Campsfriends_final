@@ -8,6 +8,8 @@ export default function AdminPage() {
   const [status, setStatus] = useState('');
   const [users, setUsers] = useState([]);
   const [loadingUsers, setLoadingUsers] = useState(false);
+  const [reports, setReports] = useState([]);
+  const [loadingReports, setLoadingReports] = useState(false);
   const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
 
   useEffect(() => {
@@ -32,6 +34,30 @@ export default function AdminPage() {
     };
 
     loadUsers();
+  }, [apiUrl, token, user]);
+
+  useEffect(() => {
+    const loadReports = async () => {
+      if (!token || !user?.isAdmin) return;
+
+      setLoadingReports(true);
+      try {
+        const res = await fetch(`${apiUrl}/admin/reports`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) {
+          throw new Error('Echec du chargement');
+        }
+        const data = await res.json();
+        setReports(data.reports || []);
+      } catch (err) {
+        setStatus('Echec du chargement des signalements');
+      } finally {
+        setLoadingReports(false);
+      }
+    };
+
+    loadReports();
   }, [apiUrl, token, user]);
 
   const handleExportUsers = async () => {
@@ -164,6 +190,52 @@ export default function AdminPage() {
                       >
                         Supprimer
                       </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-medium">Signalements</p>
+          {loadingReports && <span className="text-xs text-white/50">Chargement...</span>}
+        </div>
+        {reports.length === 0 && !loadingReports && (
+          <p className="mt-2 text-xs text-white/50">Aucun signalement.</p>
+        )}
+        {reports.length > 0 && (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-xs text-white/70">
+              <thead className="text-white/50">
+                <tr>
+                  <th className="pb-2">Signale par</th>
+                  <th className="pb-2">Utilisateur</th>
+                  <th className="pb-2">Raison</th>
+                  <th className="pb-2">Date</th>
+                </tr>
+              </thead>
+              <tbody className="text-white/80">
+                {reports.map((report) => (
+                  <tr key={report.id} className="border-t border-white/5">
+                    <td className="py-2">
+                      {report.reporter
+                        ? `${report.reporter.name} ${report.reporter.surname}`
+                        : 'Inconnu'}
+                    </td>
+                    <td className="py-2">
+                      {report.reported
+                        ? `${report.reported.name} ${report.reported.surname}`
+                        : 'Inconnu'}
+                    </td>
+                    <td className="py-2">{report.reason || '-'}</td>
+                    <td className="py-2">
+                      {report.createdAt
+                        ? new Date(report.createdAt).toLocaleDateString()
+                        : '-'}
                     </td>
                   </tr>
                 ))}

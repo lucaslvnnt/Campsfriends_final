@@ -6,6 +6,7 @@ const FriendRequest = require('../models/FriendRequest');
 const Chat = require('../models/Chat');
 const Message = require('../models/Message');
 const Report = require('../models/Report');
+const sanitizeUser = require('../utils/sanitizeUser');
 const { requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
@@ -66,6 +67,27 @@ router.get('/users', requireAdmin, async (req, res) => {
     return res.json({ users: sanitized });
   } catch (err) {
     return res.status(500).json({ message: 'Could not load users' });
+  }
+});
+
+router.get('/reports', requireAdmin, async (req, res) => {
+  try {
+    const reports = await Report.find()
+      .sort({ createdAt: -1 })
+      .populate('reporter')
+      .populate('reported');
+
+    const formatted = reports.map((report) => ({
+      id: report._id.toString(),
+      reporter: report.reporter ? sanitizeUser(report.reporter) : null,
+      reported: report.reported ? sanitizeUser(report.reported) : null,
+      reason: report.reason || '',
+      createdAt: report.createdAt
+    }));
+
+    return res.json({ reports: formatted });
+  } catch (err) {
+    return res.status(500).json({ message: 'Could not load reports' });
   }
 });
 

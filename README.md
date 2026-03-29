@@ -1,4 +1,4 @@
-# Camping Friends MVP
+# CampsFirends MVP
 
 Application sociale pour campeurs : rencontres, amis et chat en temps reel.
 

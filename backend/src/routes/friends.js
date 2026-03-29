@@ -57,8 +57,14 @@ router.post('/requests/:id/accept', auth, async (req, res) => {
 
     const io = req.app.get('io');
     if (io) {
-      io.to(`user:${request.from}`).emit('friend:accepted', { userId: req.user._id, chatId: chat._id });
-      io.to(`user:${req.user._id}`).emit('friend:accepted', { userId: request.from, chatId: chat._id });
+      io.to(`user:${request.from}`).emit('friend:accepted', {
+        user: sanitizeUser(req.user),
+        chatId: chat._id
+      });
+      io.to(`user:${req.user._id}`).emit('friend:accepted', {
+        user: sanitizeUser(fromUser),
+        chatId: chat._id
+      });
     }
 
     return res.json({ success: true, chatId: chat._id });

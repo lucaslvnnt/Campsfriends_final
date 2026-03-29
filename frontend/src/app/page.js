@@ -4,7 +4,7 @@ export default function HomePage() {
   return (
     <section className="grid gap-10 md:grid-cols-2 items-center">
       <div className="space-y-6">
-        <p className="text-sm uppercase tracking-[0.4em] text-white/60">Camping Friends</p>
+        <p className="text-sm uppercase tracking-[0.4em] text-white/60">CampsFirends</p>
         <h1 className="text-4xl md:text-6xl font-semibold leading-tight">
           Rencontre ton groupe de camping, instantanement.
         </h1>

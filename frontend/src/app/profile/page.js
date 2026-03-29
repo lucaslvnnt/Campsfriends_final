@@ -226,7 +226,7 @@ export default function ProfilePage() {
             ))}
           </select>
           <p className="mt-2 text-xs text-white/50">
-            Liste MVP (exemples). On peut brancher la liste officielle si tu veux.
+            Liste complete par compagnie. Dis-moi si tu veux ajouter d autres reseaux.
           </p>
         </div>
         <div>
