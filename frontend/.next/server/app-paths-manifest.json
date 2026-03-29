@@ -1,0 +1,9 @@
+{
+  "/profile/page": "app/profile/page.js",
+  "/swipe/page": "app/swipe/page.js",
+  "/signup/page": "app/signup/page.js",
+  "/friends/page": "app/friends/page.js",
+  "/chat/page": "app/chat/page.js",
+  "/chat/[chatId]/page": "app/chat/[chatId]/page.js",
+  "/admin/page": "app/admin/page.js"
+}
